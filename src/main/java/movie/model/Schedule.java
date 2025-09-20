@@ -8,6 +8,9 @@ public class Schedule {
     private final LocalTime endTime;
 
     public Schedule(LocalTime startTime, LocalTime endTime) {
+        if (startTime.isAfter(endTime) || startTime.equals(endTime)) {
+            throw new IllegalArgumentException();
+        }
         this.startTime = startTime;
         this.endTime = endTime;
     }
