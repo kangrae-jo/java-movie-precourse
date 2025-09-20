@@ -44,7 +44,22 @@ class MovieTest {
 
         assertThatThrownBy(() -> new Movie("F1", Duration.ofMinutes(runningTime), List.of(schedule)))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
 
+    @Test
+    void 영화의_상영_시간은_겹칠_수_없다() {
+        Schedule schedule1 = new Schedule(
+                LocalTime.of(1, 0),
+                LocalTime.of(3, 0)
+        );
+        Schedule schedule2 = new Schedule(
+                LocalTime.of(2, 0),
+                LocalTime.of(4, 0)
+        );
+
+        assertThatThrownBy(
+                () -> new Movie("F1", Duration.ofMinutes(120), List.of(schedule1, schedule2)))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
 }

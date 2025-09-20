@@ -7,9 +7,8 @@
     - `Movie`는 여러`Schedule`을 가질 수 있다.
 - [x] 영화의 상영 시간과 상영 시간표의 상영 시간이 다르면 예외가 발생한다.
     - 영화의 `runningTime`과 `Schedule`의 `duration`이 다르면 예외가 발생한다.
-- [ ] 영화의 상영 시간은 겹칠 수 없다.
-    - `Movie`는 `Schedule`의 시간은 수 없다.
--
+- [x] 영화의 상영 시간은 겹칠 수 없다.
+    - `Movie`의 `Schedule`시간은 겹칠 수 없다.
 
 
 - tips!
