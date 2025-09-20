@@ -3,10 +3,13 @@ package movie.model;
 public class Seat {
 
     private final String seatNumber;
+    private final SeatGrade seatGrade;
 
-    public Seat(String seatNumber) {
+    public Seat(String seatNumber, SeatGrade seatGrade) {
         validate(seatNumber);
+
         this.seatNumber = seatNumber;
+        this.seatGrade = seatGrade;
     }
 
     private void validate(String seatNumber) {
@@ -18,5 +21,8 @@ public class Seat {
     public String getSeatNumber() {
         return seatNumber;
     }
-    
+
+    public SeatGrade getSeatGrade() {
+        return seatGrade;
+    }
 }
