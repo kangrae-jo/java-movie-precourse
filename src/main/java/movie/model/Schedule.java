@@ -1,26 +1,27 @@
 package movie.model;
 
+import java.time.Duration;
 import java.time.LocalTime;
 
-public class Schedule {
+public record Schedule(
+        LocalTime startTime,
+        LocalTime endTime
+) {
 
-    private final LocalTime startTime;
-    private final LocalTime endTime;
-
-    public Schedule(LocalTime startTime, LocalTime endTime) {
+    public Schedule {
         if (startTime.isAfter(endTime) || startTime.equals(endTime)) {
             throw new IllegalArgumentException();
         }
-        this.startTime = startTime;
-        this.endTime = endTime;
     }
 
-    public LocalTime getStartTime() {
-        return startTime;
+    public Duration runningTime() {
+        return Duration.between(startTime, endTime);
     }
 
-    public LocalTime getEndTime() {
-        return endTime;
+    public void validateRunningTime(Duration runningTime) {
+        if (runningTime.compareTo(runningTime()) != 0) {
+            throw new IllegalArgumentException();
+        }
     }
 
 }

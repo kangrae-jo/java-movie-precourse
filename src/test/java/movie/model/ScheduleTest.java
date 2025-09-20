@@ -17,8 +17,8 @@ class ScheduleTest {
 
         Schedule schedule = new Schedule(startTime, endTime);
 
-        assertThat(schedule.getStartTime()).isEqualTo(startTime);
-        assertThat(schedule.getEndTime()).isEqualTo(endTime);
+        assertThat(schedule.startTime()).isEqualTo(startTime);
+        assertThat(schedule.endTime()).isEqualTo(endTime);
     }
 
     @CsvSource({"0,59", "1,0"})
