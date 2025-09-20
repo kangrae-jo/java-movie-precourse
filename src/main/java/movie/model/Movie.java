@@ -40,4 +40,11 @@ public class Movie {
         }
     }
 
+    public String getTitle() {
+        return title;
+    }
+
+    public Duration getRunningTime() {
+        return runningTime;
+    }
 }
