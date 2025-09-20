@@ -7,6 +7,8 @@ import java.time.Duration;
 import java.time.LocalTime;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class MovieTest {
 
@@ -32,14 +34,15 @@ class MovieTest {
         // record class로 변경하면 위 테스트는 값을 비교하게 되어 통과한다.
     }
 
-    @Test
-    void 영화의_상영_시간과_상영_시간표의_상영_시간이_다르면_예외가_발생한다() {
+    @ValueSource(ints = {1, 119, 121, 200})
+    @ParameterizedTest
+    void 영화의_상영_시간과_상영_시간표의_상영_시간이_다르면_예외가_발생한다(int runningTime) {
         Schedule schedule = new Schedule(
                 LocalTime.of(1, 0),
                 LocalTime.of(3, 0)
         );
 
-        assertThatThrownBy(() -> new Movie("F1", Duration.ofMinutes(121), List.of(schedule)))
+        assertThatThrownBy(() -> new Movie("F1", Duration.ofMinutes(runningTime), List.of(schedule)))
                 .isInstanceOf(IllegalArgumentException.class);
 
     }

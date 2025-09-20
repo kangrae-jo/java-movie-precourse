@@ -14,14 +14,14 @@ public record Schedule(
         }
     }
 
-    public Duration runningTime() {
-        return Duration.between(startTime, endTime);
-    }
-
     public void validateRunningTime(Duration runningTime) {
         if (runningTime.compareTo(runningTime()) != 0) {
             throw new IllegalArgumentException();
         }
+    }
+    
+    private Duration runningTime() {
+        return Duration.between(startTime, endTime);
     }
 
 }
